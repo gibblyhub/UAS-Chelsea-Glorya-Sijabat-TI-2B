@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Planetarium Jakarta</title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(
+135deg,
+#050816,
+#0b1026,
+#151c44,
+#261b5e
+);
+
+color:white;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:
+radial-gradient(white 1px, transparent 1px),
+radial-gradient(white 1px, transparent 1px);
+background-size:80px 80px;
+background-position:0 0,40px 40px;
+opacity:.15;
+z-index:-2;
+}
+
+/* HEADER */
+header{
+min-height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:40px;
+text-align:center;
+overflow:hidden;
+}
+
+header::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+linear-gradient(
+rgba(5,8,22,.72),
+rgba(5,8,22,.72)
+),
+
+url('https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=1800&q=80');
+background-size:cover;
+background-position:center;
+z-index:-1;
+}
+
+.hero-wrapper{
+max-width:1000px;
+}
+
+.logo{
+font-family:'Playfair Display',serif;
+font-size:6rem;
+line-height:1;
+letter-spacing:3px;
+margin-bottom:20px;
+}
+
+.subtitle{
+font-size:1.2rem;
+opacity:.9;
+margin-bottom:35px;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:50px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+padding:12px 22px;
+border-radius:30px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+transition:.3s;
+}
+
+nav a:hover{
+background:rgba(255,255,255,.18);
+transform:translateY(-3px);
+}
+
+.hero-small-title{
+font-family:'Playfair Display',serif;
+font-size:2.5rem;
+margin-bottom:20px;
+}
+
+.hero-description{
+max-width:800px;
+margin:auto;
+line-height:1.9;
+}
+
+.fact-box{
+margin-top:35px;
+background:rgba(255,255,255,.08);
+padding:25px;
+border-radius:20px;
+border:1px solid rgba(139,92,246,.35);
+box-shadow:
+0 0 15px rgba(139,92,246,.25);
+}
+
+.fact-box h3{
+color:#d8b4fe;
+margin-bottom:10px;}
+
+.fact{
+color:#e9d5ff;
+line-height:1.8;}
+
+/* SECTION */
+section{
+padding:90px 10%;}
+
+.section-title{
+font-family:'Playfair Display',serif;
+font-size:2.5rem;
+text-align:center;
+margin-bottom:20px;}
+
+.section-text{
+max-width:900px;
+margin:auto;
+text-align:center;
+line-height:1.9;}
+
+/* CARDS */
+.cards{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:40px;}
+
+.card{
+background:rgba(255,255,255,.08);
+padding:25px;
+border-radius:20px;
+backdrop-filter:blur(12px);
+transition:.4s;}
+
+.card:hover{
+transform:translateY(-8px);}
+
+.card h3{
+margin-bottom:15px;}
+
+/* GALERI */
+.gallery-controls{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:25px;
+}
+
+.gallery-btn{
+padding:12px 20px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+background:rgba(255,255,255,.1);
+color:white;
+transition:.3s;}
+
+.gallery-btn:hover{
+background:rgba(255,255,255,.2);}
+
+.slider{
+max-width:950px;
+margin:auto;}
+
+.slider img{
+width:100%;
+height:520px;
+object-fit:cover;
+border-radius:25px;}
+
+.gallery{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+gap:20px;}
+
+.gallery img{
+width:100%;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+transition:.4s;}
+.gallery img:hover{
+transform:scale(1.03);
+}
+
+/* TABLE */
+table{
+width:100%;
+margin-top:35px;
+border-collapse:separate;
+border-spacing:0;
+border-radius:20px;
+overflow:hidden;
+background:rgba(255,255,255,.05);
+box-shadow:
+0 0 20px rgba(139,92,246,.25),
+0 0 40px rgba(59,130,246,.15);}
+
+th{
+background:rgba(139,92,246,.2);}
+
+th,td{
+padding:18px;
+text-align:center;
+border-bottom:
+1px solid rgba(255,255,255,.08);}
+tr:last-child td{
+border-bottom:none;}
+
+/* TICKET FORM */
+.ticket-box{
+margin-top:40px;
+max-width:650px;
+margin-left:auto;
+margin-right:auto;
+padding:30px;
+border-radius:20px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+}
+
+.ticket-box h3{
+text-align:center;
+margin-bottom:20px;}
+
+.ticket-box input,
+.ticket-box select{
+
+width:100%;
+padding:14px;
+margin-bottom:15px;
+border:none;
+border-radius:12px;
+background:rgba(255,255,255,.12);
+color:white;
+font-family:'Poppins',sans-serif;}
+.ticket-box input::placeholder{
+color:rgba(255,255,255,.7);}
+
+.ticket-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+background:
+linear-gradient(
+90deg,
+#8b5cf6,
+#3b82f6);
+color:white;
+transition:.3s;}
+.ticket-btn:hover{
+transform:translateY(-2px);
+}
+
+.ticket-box select option{
+    background: #ffffff;
+    color: #111827;
+}
+
+/* CONTACT */
+.contact-box{
+max-width:700px;
+margin:auto;
+text-align:center;
+padding:35px;
+border-radius:20px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+line-height:1.8;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:35px;
+opacity:.8;
+border-top:
+1px solid rgba(255,255,255,.08);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+.logo{
+font-size:3.8rem;}
+.hero-small-title{
+font-size:2rem;}
+.slider img{
+height:320px;}
+.contact-grid{
+grid-template-columns:1fr;}}
+</style>
+</head>
+
+<body>
+<div id="app">
+<header id="home">
+<div class="hero-wrapper">
+<h1 class="logo">
+PLANETARIUM<br>
+JAKARTA
+</h1>
+<p class="subtitle">
+Wisata Edukasi Astronomi dan Eksplorasi Alam Semesta
+</p>
+<nav>
+<a href="#home">Home</a>
+<a href="#tentang">Tentang</a>
+<a href="#galeri">Galeri</a>
+<a href="#jadwal">Jadwal</a>
+<a href="#kontak">Kontak</a>
+</nav>
+
+<h2 class="hero-small-title">
+{{ title }}
+</h2>
+
+<p class="hero-description">
+Planetarium Jakarta mengajak pengunjung
+menjelajahi bintang, galaksi, tata surya,
+dan berbagai fenomena astronomi melalui
+pengalaman edukatif yang menarik.
+</p>
+<div class="fact-box">
+
+<h3>
+<i>Sejarah Planetarium</i>
+</h3>
+<p class="fact">
+{{ funFact }}
+</p>
+</div>
+</div>
+</header>
+
+<section id="tentang">
+<h2 class="section-title">
+Tentang Planetarium
+</h2>
+
+<p class="section-text">
+Planetarium Jakarta merupakan pusat edukasi
+astronomi yang menghadirkan simulasi langit
+serta pembelajaran mengenai tata surya,
+bintang, dan galaksi.
+</p>
+
+<div class="cards">
+<div class="card">
+<h3>Tata Surya</h3>
+
+<p>
+Mengenal planet dan objek langit
+yang mengelilingi Matahari.
+</p>
+</div>
+
+<div class="card">
+<h3>Galaksi</h3>
+
+<p>
+Menjelajahi luasnya alam semesta
+dan berbagai galaksi menakjubkan.
+</p>
+</div>
+
+<div class="card">
+<h3>Observasi</h3>
+<p>
+Menikmati simulasi langit malam
+menggunakan teknologi modern.
+</p>
+</div>
+</div>
+</section>
+
+<section id="galeri">
+<h2 class="section-title">
+Galeri
+</h2>
+<div class="gallery-controls">
+<button
+class="gallery-btn"@click="prevImage"
+>← Sebelumnya
+</button>
+
+<button
+class="gallery-btn"@click="showAll=!showAll">{{ showAll ? 'Slideshow' : 'Show All' }}
+</button>
+
+<button
+class="gallery-btn"@click="nextImage"> Berikutnya →
+</button>
+</div>
+<div v-if="!showAll"
+class="slider">
+<img
+:src="images[currentImage]">
+</div>
+<div v-else
+class="gallery"
+>
+<img
+v-for="img in images"
+:src="img"
+>
+</div>
+</section>
+<section id="jadwal">
+<h2 class="section-title">
+Jadwal Pertunjukan
+</h2>
+
+<table>
+<tr>
+<th>Hari</th>
+<th>Jam</th>
+</tr>
+<tr
+v-for="item in jadwal"
+>
+<td>{{ item.hari }}</td>
+<td>{{ item.jam }}</td>
+</tr>
+</table>
+
+<div class="ticket-box">
+  <h3>Pemesanan Tiket Kunjungan</h3>
+  <input type="text" placeholder="Nama Lengkap" v-model="formTiket.nama">
+  <input type="email" placeholder="Email" v-model="formTiket.email">
+  
+  <select v-model="formTiket.hari">
+    <option disabled value="">Pilih Hari</option>
+    <option>Senin</option>
+    <option>Rabu</option>
+    <option>Jumat</option>
+    <option>Sabtu</option>
+    <option>Minggu</option>
+  </select>
+
+  <input type="number" placeholder="Jumlah Tiket" v-model="formTiket.jumlah">
+  <button class="ticket-btn" @click="pesanTiket">Pesan Tiket</button>
+</div>
+
+</section>
+</section>
+  <section id="kontak">
+    <h2 class="section-title">Kontak</h2>
+    <div class="contact-box">
+        <p><strong>Email</strong><br>info@planetariumjakarta.id</p>
+        <p><strong>Telepon</strong><br>(021) 12345678</p>
+        <p><strong>Alamat</strong><br>Taman Ismail Marzuki, Jakarta Pusat</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Planetarium Jakarta<br>
+    Projek Akhir Semester Pemrograman Web Dasar<br> Chelsea Glorya Sijabat - 2507411048
+  </footer>
+
+</div> 
+
+<script>
+const { createApp } = Vue;
+createApp({
+  data() {
+    return {
+      title: "Menjelajahi Keindahan Alam Semesta",
+      funFact: "Planetarium dan Observatorium Jakarta dibangun oleh Pemerintah Republik Indonesia mulai tahun 1964 dan dibuka untuk umum pada tanggal 1 Maret 1969, atas gagasan Presiden Soekarno, dengan harapan agar bangsa Indonesia sedikit demi sedikit mengenal berbagai macam benda langit dan berbagai peristiwa di luar angkasa. Selain dana dari pemerintah, Planetarium dan Observatorium Jakarta ini juga didanai oleh Gabungan Koperasi Batik Indonesia.",
+      showAll: false,
+      currentImage: 0,
+      images: [
+        "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=1200&q=80"
+      ],
+      formTiket: {
+        nama: '',
+        email: '',
+        hari: '',
+        jumlah: ''
+      },
+      jadwal: [
+        { hari: "Senin", jam: "10.00 WIB" },
+        { hari: "Rabu", jam: "13.00 WIB" },
+        { hari: "Jumat", jam: "14.00 WIB" },
+        { hari: "Sabtu", jam: "15.00 WIB" }
+      ]
+    };
+  },
+  methods: {
+    nextImage() {      
+      this.currentImage = (this.currentImage + 1) % this.images.length;
+    },
+    prevImage() { 
+      this.currentImage = (this.currentImage - 1 + this.images.length) % this.images.length;
+    },
+    pesanTiket() {
+      if(!this.formTiket.nama || !this.formTiket.hari) {
+        alert("Mohon isi nama dan pilih hari terlebih dahulu!");
+        return;
+      }
+      
+      fetch('/api/pesan-tiket', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(this.formTiket)
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+        this.formTiket = { nama: '', email: '', hari: '', jumlah: '' };
+      })
+      .catch(err => {
+        console.error(err);
+        alert("Gagal mengirim pesanan tiket ke server.");
+      });
+    }
+  }
+}).mount("#app");
+</script>
+</body>
+</html>
